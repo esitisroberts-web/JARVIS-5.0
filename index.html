@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#030914">
+<title>JARVIS AI 5.0</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at center, #102d49, #030914 70%);
+  color: #bceaff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  text-align: center;
+}
+
+header {
+  padding: 25px 10px 5px;
+  letter-spacing: 5px;
+  color: #55cfff;
+  text-shadow: 0 0 15px #00aaff;
+}
+
+.status {
+  font-size: 12px;
+  color: #54e6bd;
+  letter-spacing: 2px;
+  margin-top: 12px;
+}
+
+.reactor {
+  width: 210px;
+  height: 210px;
+  margin: 55px auto 35px;
+  border: 2px solid #35caff;
+  border-radius: 50%;
+  box-shadow: 0 0 20px #008cff,
+              inset 0 0 25px #008cff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulse 3s infinite;
+}
+
+.core {
+  width: 125px;
+  height: 125px;
+  border: 3px solid #a6edff;
+  border-radius: 50%;
+  box-shadow: 0 0 30px #00aeff,
+              inset 0 0 25px #00aeff;
+  background: radial-gradient(circle, #62dfff, #0875ad, #041b32);
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+h2 {
+  color: #69d7ff;
+  letter-spacing: 3px;
+}
+
+#chat {
+  width: 90%;
+  max-width: 550px;
+  height: 220px;
+  overflow-y: auto;
+  margin: 20px auto;
+  padding: 15px;
+  border: 1px solid #147eb1;
+  border-radius: 12px;
+  background: #041322;
+  text-align: left;
+}
+
+.message {
+  margin: 10px 0;
+  line-height: 1.5;
+}
+
+.user { color: #ffffff; }
+.jarvis { color: #58d5ff; }
+
+.controls {
+  display: flex;
+  gap: 8px;
+  max-width: 550px;
+  width: 90%;
+  margin: auto;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #168fc5;
+  background: #071b2b;
+  color: white;
+  font-size: 16px;
+}
+
+button, select {
+  padding: 12px;
+  border: 1px solid #36baff;
+  border-radius: 8px;
+  background: #07365a;
+  color: #bceaff;
+  cursor: pointer;
+}
+
+button:active {
+  background: #0876a9;
+}
+
+.mic {
+  margin: 15px;
+  font-size: 22px;
+  border-radius: 50%;
+  width: 58px;
+  height: 58px;
+}
+
+footer {
+  color: #477b99;
+  font-size: 11px;
+  padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>J.A.R.V.I.S.</h1>
+  <div>PERSONAL AI SYSTEM</div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<div class="reactor">
+  <div class="core"></div>
+</div>
+
+<h2>HOW CAN I HELP?</h2>
+
+<select id="language">
+  <option value="lv">Latviešu</option>
+  <option value="en">English</option>
+</select>
+
+<div id="chat">
+  <div class="message jarvis">
+    JARVIS: Sveiks! Kā es varu tev palīdzēt?
+  </div>
+</div>
+
+<div class="controls">
+  <input id="input" placeholder="Raksti JARVIS..." />
+  <button onclick="sendMessage()">SEND</button>
+</div>
+
+<button class="mic" onclick="listen()">🎙️</button>
+
+<footer>
+  JARVIS AI 5.0 · IRON EDITION<br>
+  PERSONAL ASSISTANT INTERFACE
+</footer>
+
+<script>
+const input = document.getElementById("input");
+const chat = document.getElementById("chat");
+
+function sendMessage() {
+  const value = input.value.trim();
+  if (!value) return;
+
+  const user = document.createElement("div");
+  user.className = "message user";
+  user.textContent = "YOU: " + value;
+  chat.appendChild(user);
+
+  const reply = document.createElement("div");
+  reply.className = "message jarvis";
+
+  reply.textContent =
+    document.getElementById("language").value === "lv"
+    ? "JARVIS: Ziņa saņemta. AI modeļa pieslēgums vēl tiek izstrādāts."
+    : "JARVIS: Message received. AI model connection is being developed.";
+
+  chat.appendChild(reply);
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+
+input.addEventListener("keydown", function(e) {
+  if (e.key === "Enter") sendMessage();
+});
+
+function listen() {
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Balss ievade šajā pārlūkā nav pieejama.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang =
+    document.getElementById("language").value === "lv"
+    ? "lv-LV" : "en-US";
+
+  recognition.onresult = function(event) {
+    input.value = event.results[0][0].transcript;
+  };
+
+  recognition.start();
+}
+</script>
+
+</body>
+</html>
