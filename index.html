@@ -3,139 +3,110 @@
 <html lang="lv">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#030914">
-  <link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="JARVIS">
-<title>JARVIS AI 5.0</title>
+<title>JARVIS 5.2 ULTIMATE</title>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: radial-gradient(circle at center, #102d49, #030914 70%);
-  color: #bceaff;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-  text-align: center;
+*{box-sizing:border-box}
+:root{
+ --bg:#030914;
+ --panel:#08182a;
+ --blue:#00baff;
+ --cyan:#00e5ff;
+ --text:#e7f7ff;
+ --muted:#7795ad;
+ --border:#12344b;
 }
-
-header {
-  padding: 25px 10px 5px;
-  letter-spacing: 5px;
-  color: #55cfff;
-  text-shadow: 0 0 15px #00aaff;
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;min-height:100vh;
 }
-
-.status {
-  font-size: 12px;
-  color: #54e6bd;
-  letter-spacing: 2px;
-  margin-top: 12px;
+header{
+ padding:20px;text-align:center;
+ border-bottom:1px solid var(--border);
+ background:linear-gradient(180deg,#0b2035,#030914);
 }
-
-.reactor {
-  width: 210px;
-  height: 210px;
-  margin: 55px auto 35px;
-  border: 2px solid #35caff;
-  border-radius: 50%;
-  box-shadow: 0 0 20px #008cff,
-              inset 0 0 25px #008cff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: pulse 3s infinite;
+.logo{
+ font-size:30px;font-weight:bold;letter-spacing:5px;
+ color:var(--cyan);text-shadow:0 0 18px var(--blue);
 }
-
-.core {
-  width: 125px;
-  height: 125px;
-  border: 3px solid #a6edff;
-  border-radius: 50%;
-  box-shadow: 0 0 30px #00aeff,
-              inset 0 0 25px #00aeff;
-  background: radial-gradient(circle, #62dfff, #0875ad, #041b32);
+.version{font-size:11px;color:var(--muted);letter-spacing:3px;margin-top:7px}
+.status{
+ display:inline-flex;align-items:center;gap:7px;
+ margin-top:12px;color:#00e69a;font-size:12px;
 }
-
-@keyframes pulse {
-  0%,100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
+.dot{width:8px;height:8px;border-radius:50%;background:#00e69a;box-shadow:0 0 10px #00e69a}
+main{max-width:850px;margin:auto;padding:15px}
+.panel{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:15px;padding:15px;margin-bottom:14px;
+ box-shadow:0 5px 25px #0005;
 }
-
-h2 {
-  color: #69d7ff;
-  letter-spacing: 3px;
+.section-title{
+ color:var(--cyan);font-size:12px;letter-spacing:2px;
+ margin-bottom:13px;font-weight:bold;
 }
-
-#chat {
-  width: 90%;
-  max-width: 550px;
-  height: 220px;
-  overflow-y: auto;
-  margin: 20px auto;
-  padding: 15px;
-  border: 1px solid #147eb1;
-  border-radius: 12px;
-  background: #041322;
-  text-align: left;
+.brain{
+ width:125px;height:125px;border-radius:50%;
+ border:2px solid var(--cyan);margin:12px auto;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 20px #00baff55,inset 0 0 20px #00baff22;
+ font-size:45px;animation:pulse 3s infinite;
 }
-
-.message {
-  margin: 10px 0;
-  line-height: 1.5;
+@keyframes pulse{
+ 50%{box-shadow:0 0 35px #00baff99,inset 0 0 30px #00baff55}
 }
-
-.user { color: #ffffff; }
-.jarvis { color: #58d5ff; }
-
-.controls {
-  display: flex;
-  gap: 8px;
-  max-width: 550px;
-  width: 90%;
-  margin: auto;
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{
+ background:#061321;border:1px solid var(--border);
+ padding:12px 5px;border-radius:10px;text-align:center;
 }
-
-input {
-  min-width: 0;
-  flex: 1;
-  padding: 14px;
-  border-radius: 8px;
-  border: 1px solid #168fc5;
-  background: #071b2b;
-  color: white;
-  font-size: 16px;
+.stat strong{display:block;color:var(--cyan);font-size:20px}
+.stat small{color:var(--muted);font-size:10px}
+#chat{
+ height:330px;overflow-y:auto;display:flex;
+ flex-direction:column;gap:12px;padding:5px;
 }
-
-button, select {
-  padding: 12px;
-  border: 1px solid #36baff;
-  border-radius: 8px;
-  background: #07365a;
-  color: #bceaff;
-  cursor: pointer;
+.message{
+ max-width:90%;padding:12px 14px;border-radius:13px;
+ font-size:14px;line-height:1.5;white-space:pre-wrap;
+ overflow-wrap:anywhere;
 }
-
-button:active {
-  background: #0876a9;
+.user{align-self:flex-end;background:#07517b;border:1px solid #087ab0}
+.jarvis{align-self:flex-start;background:#10283b;border:1px solid #164966}
+.message b{color:var(--cyan)}
+.input-row{display:flex;gap:7px;margin-top:12px}
+input,textarea,select{
+ background:#04101d;border:1px solid var(--border);
+ border-radius:10px;color:white;padding:13px;
+ font-size:15px;outline:none;width:100%;
 }
-
-.mic {
-  margin: 15px;
-  font-size: 22px;
-  border-radius: 50%;
-  width: 58px;
-  height: 58px;
+input:focus,textarea:focus{border-color:var(--cyan)}
+button{
+ background:#063b5c;border:1px solid #087db3;
+ color:white;padding:12px;border-radius:10px;
+ cursor:pointer;font-weight:bold;
 }
-
-footer {
-  color: #477b99;
-  font-size: 11px;
-  padding: 25px;
+button:active{transform:scale(.97)}
+.send{background:#007eb5;min-width:55px}
+.tools{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:9px;
+}
+.tools button{min-height:48px}
+.secondary{background:#091b2b;border-color:var(--border)}
+textarea{resize:vertical;min-height:80px}
+.item{
+ background:#061321;border:1px solid var(--border);
+ border-radius:9px;padding:11px;margin:7px 0;
+ display:flex;justify-content:space-between;gap:8px;
+ align-items:center;font-size:13px;
+}
+.item button{padding:7px 10px}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:20px}
+@media(min-width:650px){
+ .tools{grid-template-columns:repeat(4,1fr)}
+ #chat{height:400px}
 }
 </style>
 </head>
@@ -143,92 +114,695 @@ footer {
 <body>
 
 <header>
-  <h1>J.A.R.V.I.S.</h1>
-  <div>PERSONAL AI SYSTEM</div>
-  <div class="status">● SYSTEM ONLINE</div>
+ <div class="logo">J.A.R.V.I.S.</div>
+ <div class="version">ULTIMATE 5.2 · PURE CODE EDITION</div>
+ <div class="status"><span class="dot"></span> SYSTEM ONLINE</div>
 </header>
 
-<div class="reactor">
-  <div class="core"></div>
-</div>
+<main>
 
-<h2>HOW CAN I HELP?</h2>
+<section class="panel">
+ <div class="section-title">◈ ARTIFICIAL INTELLIGENCE CORE</div>
+ <div class="brain">🧠</div>
+ <div style="text-align:center">
+  <strong style="color:var(--cyan)">JARVIS SMART BRAIN</strong>
+  <p style="font-size:12px;color:var(--muted)">
+   JavaScript Intelligence Engine · No External AI Model
+  </p>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong id="memoryCount">0</strong><small>MEMORIES</small></div>
+  <div class="stat"><strong id="noteCount">0</strong><small>NOTES</small></div>
+  <div class="stat"><strong id="taskCount">0</strong><small>TASKS</small></div>
+ </div>
+</section>
 
-<select id="language">
-  <option value="lv">Latviešu</option>
-  <option value="en">English</option>
-</select>
+<section class="panel">
+ <div class="section-title">◈ SMART CHAT</div>
+ <div id="chat"></div>
+ <div class="input-row">
+  <input id="userInput" placeholder="Raksti JARVIS..." autocomplete="off">
+  <button class="send" onclick="sendMessage()">➤</button>
+ </div>
+ <div class="input-row">
+  <button class="secondary" style="flex:1" onclick="startVoice()">🎙️ Runāt</button>
+  <button class="secondary" style="flex:1" onclick="stopVoice()">■ Stop</button>
+  <button class="secondary" style="flex:1" onclick="clearChat()">Notīrīt</button>
+ </div>
+</section>
 
-<div id="chat">
-  <div class="message jarvis">
-    JARVIS: Sveiks! Kā es varu tev palīdzēt?
-  </div>
-</div>
+<section class="panel">
+ <div class="section-title">◈ SYSTEM CONTROLS</div>
+ <div class="tools">
+  <button onclick="showTime()">🕒 Laiks</button>
+  <button onclick="showDate()">📅 Datums</button>
+  <button onclick="showMemory()">🧠 Atmiņa</button>
+  <button onclick="showHelp()">❔ Palīdzība</button>
+  <button onclick="toggleLanguage()">🌍 LV / EN</button>
+  <button onclick="speakLast()">🔊 Runāt</button>
+  <button onclick="exportData()">💾 Eksportēt</button>
+  <button onclick="clearMemory()">🗑️ Atmiņas tīrīšana</button>
+ </div>
+</section>
 
-<div class="controls">
-  <input id="input" placeholder="Raksti JARVIS..." />
-  <button onclick="sendMessage()">SEND</button>
-</div>
+<section class="panel">
+ <div class="section-title">◈ MEMORY CORE — NOTES</div>
+ <textarea id="noteInput" placeholder="Ieraksti piezīmi..."></textarea>
+ <button style="width:100%;margin-top:8px" onclick="addNote()">＋ Saglabāt piezīmi</button>
+ <div id="notes"></div>
+</section>
 
-<button class="mic" onclick="listen()">🎙️</button>
+<section class="panel">
+ <div class="section-title">◈ TASK MANAGER</div>
+ <div class="input-row">
+  <input id="taskInput" placeholder="Jauns uzdevums...">
+  <button onclick="addTask()">＋</button>
+ </div>
+ <div id="tasks"></div>
+</section>
+
+<section class="panel">
+ <div class="section-title">◈ KNOWLEDGE BASE</div>
+ <p style="font-size:13px;color:var(--muted)">
+  Iebūvēta informācija un atbilžu sistēma.
+ </p>
+ <input id="knowledgeInput" placeholder="Meklēt zināšanās...">
+ <button style="width:100%;margin-top:8px" onclick="searchKnowledge()">Meklēt</button>
+ <div id="knowledgeResult" style="font-size:13px;margin-top:12px"></div>
+</section>
+
+<section class="panel">
+ <div class="section-title">◈ SYSTEM INFORMATION</div>
+ <div style="font-size:12px;color:var(--muted);line-height:2">
+  Version: JARVIS 5.2 ULTIMATE<br>
+  Engine: Pure JavaScript<br>
+  AI Model: None<br>
+  Memory: Local Storage<br>
+  Network: Not required for core features<br>
+  Platform: Web / iPhone / Desktop
+ </div>
+</section>
+
+</main>
 
 <footer>
-  JARVIS AI 5.0 · IRON EDITION<br>
-  PERSONAL ASSISTANT INTERFACE
+ JARVIS 5.2 ULTIMATE · IRON EDITION<br>
+ PURE CODE INTELLIGENCE SYSTEM
 </footer>
 
 <script>
-const input = document.getElementById("input");
-const chat = document.getElementById("chat");
+"use strict";
 
-function sendMessage() {
-  const value = input.value.trim();
-  if (!value) return;
+// ==================================
+// JARVIS 5.2 — CORE ENGINE
+// ==================================
 
-  const user = document.createElement("div");
-  user.className = "message user";
-  user.textContent = "YOU: " + value;
-  chat.appendChild(user);
+const DB = {
+ memories: "jarvis52_memories",
+ notes: "jarvis52_notes",
+ tasks: "jarvis52_tasks",
+ language: "jarvis52_language"
+};
 
-  const reply = document.createElement("div");
-  reply.className = "message jarvis";
+let memories = load(DB.memories, []);
+let notes = load(DB.notes, []);
+let tasks = load(DB.tasks, []);
+let language = localStorage.getItem(DB.language) || "lv";
+let lastAnswer = "";
 
-  reply.textContent =
-    document.getElementById("language").value === "lv"
-    ? "JARVIS: Ziņa saņemta. AI modeļa pieslēgums vēl tiek izstrādāts."
-    : "JARVIS: Message received. AI model connection is being developed.";
-
-  chat.appendChild(reply);
-  input.value = "";
-  chat.scrollTop = chat.scrollHeight;
+function load(key, fallback){
+ try {
+  const value = JSON.parse(localStorage.getItem(key));
+  return value ?? fallback;
+ } catch(e) {
+  return fallback;
+ }
 }
 
-input.addEventListener("keydown", function(e) {
-  if (e.key === "Enter") sendMessage();
+function save(key, value){
+ try {
+  localStorage.setItem(key, JSON.stringify(value));
+ } catch(e) {
+  console.warn("Storage unavailable", e);
+ }
+}
+
+function updateStats(){
+ document.getElementById("memoryCount").textContent=memories.length;
+ document.getElementById("noteCount").textContent=notes.length;
+ document.getElementById("taskCount").textContent=tasks.length;
+}
+
+function remember(role, text){
+ memories.push({
+  role,
+  text,
+  date:new Date().toISOString()
+ });
+
+ if(memories.length>500) memories=memories.slice(-500);
+
+ save(DB.memories,memories);
+ updateStats();
+}
+
+// ==================================
+// CHAT SYSTEM
+// ==================================
+
+function addMessage(text, type){
+ const chat=document.getElementById("chat");
+ const div=document.createElement("div");
+
+ div.className="message "+type;
+ div.textContent=text;
+
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function sendMessage(){
+ const input=document.getElementById("userInput");
+ const text=input.value.trim();
+
+ if(!text)return;
+
+ input.value="";
+ addMessage(text,"user");
+ remember("user",text);
+
+ const answer=think(text);
+ lastAnswer=answer;
+
+ setTimeout(()=>{
+  addMessage(answer,"jarvis");
+  remember("jarvis",answer);
+ },150);
+}
+
+document.getElementById("userInput")
+.addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
 });
 
-function listen() {
-  const SpeechRecognition =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
+// ==================================
+// SMART BRAIN
+// ==================================
 
-  if (!SpeechRecognition) {
-    alert("Balss ievade šajā pārlūkā nav pieejama.");
-    return;
+function think(original){
+ const text=original.toLowerCase().trim();
+
+ if(isMath(text)){
+  const result=calculate(text);
+  if(result!==null)return "Aprēķina rezultāts: "+result;
+ }
+
+ if(/^(hi|hello|hey|sveiki|sveiks|čau|labdien)/i.test(text)){
+  return language==="lv"
+   ?"Sveiki! Es esmu JARVIS 5.2. Kā varu palīdzēt?"
+   :"Hello! I am JARVIS 5.2. How can I help?";
+ }
+
+ if(text.includes("tavs vārds")||text.includes("who are you")||text.includes("kas tu esi")){
+  return "Mani sauc JARVIS. Esmu JavaScript programmēts digitālais asistents.";
+ }
+
+ if(text.includes("laiks")||text.includes("time")){
+  return "Pašreizējais laiks: "+new Date().toLocaleTimeString();
+ }
+
+ if(text.includes("datums")||text.includes("date")||text.includes("today")){
+  return "Šodien ir "+new Date().toLocaleDateString();
+ }
+
+ if(text.includes("palīdz")||text.includes("help")||text==="ko tu vari"){
+  return helpText();
+ }
+
+ if(text.startsWith("atceries ")||text.startsWith("remember ")){
+  const value=original.substring(original.indexOf(" ")+1);
+  notes.push(value);
+  save(DB.notes,notes);
+  renderNotes();
+  return "Saglabāju šo informāciju piezīmēs: "+value;
+ }
+
+ if(text.includes("cik atmiņas")||text.includes("how many memories")){
+  return "Manā atmiņas sistēmā ir "+memories.length+" ieraksti.";
+ }
+
+ if(text.includes("paldies")||text.includes("thank you")){
+  return language==="lv"?"Prieks palīdzēt!":"You're welcome!";
+ }
+
+ if(text.includes("joks")||text.includes("joke")){
+  const jokes=[
+   "Kāpēc dators bija noguris? Jo tam visu dienu bija daudz logu!",
+   "Kāpēc robots neiet gulēt? Jo tam vēl ir jāapstrādā dati!",
+   "Kāpēc programmētājs mīl tumšo režīmu? Jo gaisma piesaista kļūdas!"
+  ];
+  return jokes[Math.floor(Math.random()*jokes.length)];
+ }
+
+ const knowledge=findKnowledge(text);
+ if(knowledge)return knowledge;
+
+ const noteMatch=notes.find(n=>n.toLowerCase().includes(text));
+ if(noteMatch)return "Atradu tavās piezīmēs: "+noteMatch;
+
+ const previous=memories.filter(m=>m.role==="user").slice(-3);
+
+ if(text.includes("ko es jautāju")||text.includes("what did i ask")){
+  return previous.length
+   ? "Iepriekšējie jautājumi:\n"+previous.map(m=>m.text).join("\n")
+   : "Vēl nav saglabātu jautājumu.";
+ }
+
+ return language==="lv"
+  ? "Es saprotu tavu ziņojumu, bet manā pašreizējā zināšanu bāzē nav pietiekamas informācijas, lai sniegtu drošu atbildi. Vari uzdot jautājumu citādi vai pievienot zināšanas."
+  : "I understand your message, but my current knowledge base does not contain enough information to answer reliably. Try rephrasing or adding knowledge.";
+}
+
+function helpText(){
+ return language==="lv"
+ ? "Es varu:\n• Atbildēt uz programmētajā zināšanu bāzē iekļautiem jautājumiem.\n• Veikt matemātiskus aprēķinus.\n• Saglabāt piezīmes.\n• Pārvaldīt uzdevumus.\n• Atcerēties sarunu vēsturi.\n• Runāt ar balsi, ja pārlūks to atbalsta."
+ : "I can:\n• Answer questions from my programmed knowledge base.\n• Perform mathematical calculations.\n• Save notes.\n• Manage tasks.\n• Remember conversation history.\n• Use voice if supported by your browser.";
+}
+
+// ==================================
+// KNOWLEDGE BASE
+// ==================================
+
+const knowledgeBase=[
+ {
+  keys:["javascript","js"],
+  answer:"JavaScript ir programmēšanas valoda, ko izmanto tīmekļa vietņu interaktivitātei un lietotņu veidošanai."
+ },
+ {
+  keys:["html"],
+  answer:"HTML ir iezīmēšanas valoda, kas nosaka tīmekļa lapas struktūru."
+ },
+ {
+  keys:["css"],
+  answer:"CSS nosaka tīmekļa lapas izskatu, krāsas, izkārtojumu un dizainu."
+ },
+ {
+  keys:["iphone"],
+  answer:"iPhone ir Apple viedtālrunis ar iOS operētājsistēmu."
+ },
+ {
+  keys:["zeme","earth"],
+  answer:"Zeme ir Saules sistēmas planēta, uz kuras dzīvo cilvēki."
+ },
+ {
+  keys:["saule","sun"],
+  answer:"Saule ir zvaigzne, kas atrodas Saules sistēmas centrā."
+ },
+ {
+  keys:["ūdens","water"],
+  answer:"Ūdens ķīmiskā formula ir H₂O."
+ },
+ {
+  keys:["fotosintēze"],
+  answer:"Fotosintēze ir process, kurā augi, izmantojot gaismas enerģiju, veido organiskās vielas."
+ },
+ {
+  keys:["gravitācija"],
+  answer:"Gravitācija ir mijiedarbība, kuras dēļ ķermeņi pievelkas."
+ },
+ {
+  keys:["latvija","latvia"],
+  answer:"Latvija ir valsts Ziemeļeiropā. Tās galvaspilsēta ir Rīga."
+ },
+ {
+  keys:["rīga","riga"],
+  answer:"Rīga ir Latvijas galvaspilsēta."
+ },
+ {
+  keys:["internets","internet"],
+  answer:"Internets ir globāls savstarpēji savienotu datortīklu kopums."
+ },
+ {
+  keys:["ai","mākslīgais intelekts","artificial intelligence"],
+  answer:"Mākslīgais intelekts ir datorzinātnes joma, kas veido sistēmas uzdevumiem, kuriem parasti nepieciešamas cilvēka intelekta spējas."
+ }
+];
+
+function findKnowledge(text){
+ for(const item of knowledgeBase){
+  if(item.keys.some(k=>text.includes(k))){
+   return item.answer;
+  }
+ }
+ return null;
+}
+
+function searchKnowledge(){
+ const q=document.getElementById("knowledgeInput").value.toLowerCase();
+ const result=findKnowledge(q);
+ document.getElementById("knowledgeResult").textContent=
+  result||"Šādas zināšanas vēl nav pievienotas.";
+}
+
+// ==================================
+// MATH ENGINE
+// ==================================
+
+function isMath(text){
+ return /^[\d\s.,()+\-*/%^]+$/.test(text)
+ && /\d/.test(text)
+ && /[+\-*/%^]/.test(text);
+}
+
+function calculate(text){
+ try{
+  let expression=text.replace(/,/g,".");
+  if(!/^[\d\s.+\-*/%^()]+$/.test(expression))return null;
+
+  let pos=0;
+
+  function skip(){
+   while(expression[pos]===" ")pos++;
   }
 
-  const recognition = new SpeechRecognition();
-  recognition.lang =
-    document.getElementById("language").value === "lv"
-    ? "lv-LV" : "en-US";
+  function primary(){
+   skip();
 
-  recognition.onresult = function(event) {
-    input.value = event.results[0][0].transcript;
+   if(expression[pos]==="-"){
+    pos++;
+    return -primary();
+   }
+
+   if(expression[pos]==="+"){
+    pos++;
+    return primary();
+   }
+
+   if(expression[pos]==="("){
+    pos++;
+    const value=addSub();
+    skip();
+    if(expression[pos]!==")")throw Error();
+    pos++;
+    return value;
+   }
+
+   const start=pos;
+   while(/[0-9.]/.test(expression[pos]||"")){
+    pos++;
+   }
+
+   if(start===pos)throw Error();
+
+   const value=Number(expression.slice(start,pos));
+   if(!Number.isFinite(value))throw Error();
+   return value;
+  }
+
+  function power(){
+   let a=primary();
+   skip();
+   if(expression[pos]==="^"){
+    pos++;
+    a=Math.pow(a,power());
+   }
+   return a;
+  }
+
+  function mulDiv(){
+   let a=power();
+   while(true){
+    skip();
+    const op=expression[pos];
+    if(!["*","/","%"].includes(op))break;
+    pos++;
+    const b=power();
+    if((op==="/"||op==="%")&&b===0)throw Error();
+    if(op==="*")a*=b;
+    if(op==="/")a/=b;
+    if(op==="%")a%=b;
+   }
+   return a;
+  }
+
+  function addSub(){
+   let a=mulDiv();
+   while(true){
+    skip();
+    const op=expression[pos];
+    if(op!=="+"&&op!=="-")break;
+    pos++;
+    const b=mulDiv();
+    a=op==="+"?a+b:a-b;
+   }
+   return a;
+  }
+
+  const result=addSub();
+  skip();
+  if(pos!==expression.length||!Number.isFinite(result))throw Error();
+  return Number(result.toFixed(10));
+ }catch(e){
+  return null;
+ }
+}
+
+// ==================================
+// NOTES
+// ==================================
+
+function addNote(){
+ const input=document.getElementById("noteInput");
+ const value=input.value.trim();
+ if(!value)return;
+
+ notes.push(value);
+ save(DB.notes,notes);
+ input.value="";
+ renderNotes();
+ updateStats();
+}
+
+function renderNotes(){
+ const box=document.getElementById("notes");
+ box.replaceChildren();
+
+ notes.forEach((note,index)=>{
+  const div=document.createElement("div");
+  div.className="item";
+
+  const span=document.createElement("span");
+  span.textContent=note;
+
+  const btn=document.createElement("button");
+  btn.textContent="✕";
+  btn.onclick=()=>{
+   notes.splice(index,1);
+   save(DB.notes,notes);
+   renderNotes();
+   updateStats();
   };
 
-  recognition.start();
+  div.append(span,btn);
+  box.appendChild(div);
+ });
 }
-</script>
 
+// ==================================
+// TASK MANAGER
+// ==================================
+
+function addTask(){
+ const input=document.getElementById("taskInput");
+ const value=input.value.trim();
+ if(!value)return;
+
+ tasks.push({text:value,done:false});
+ save(DB.tasks,tasks);
+ input.value="";
+ renderTasks();
+ updateStats();
+}
+
+function renderTasks(){
+ const box=document.getElementById("tasks");
+ box.replaceChildren();
+
+ tasks.forEach((task,index)=>{
+  const div=document.createElement("div");
+  div.className="item";
+
+  const span=document.createElement("span");
+  span.textContent=(task.done?"✓ ":"")+task.text;
+  if(task.done)span.style.textDecoration="line-through";
+
+  const actions=document.createElement("div");
+
+  const done=document.createElement("button");
+  done.textContent=task.done?"↩":"✓";
+  done.onclick=()=>{
+   tasks[index].done=!tasks[index].done;
+   save(DB.tasks,tasks);
+   renderTasks();
+  };
+
+  const remove=document.createElement("button");
+  remove.textContent="✕";
+  remove.onclick=()=>{
+   tasks.splice(index,1);
+   save(DB.tasks,tasks);
+   renderTasks();
+   updateStats();
+  };
+
+  actions.append(done,remove);
+  div.append(span,actions);
+  box.appendChild(div);
+ });
+}
+
+// ==================================
+// MEMORY
+// ==================================
+
+function showMemory(){
+ addMessage(
+  "Saglabātās sarunas: "+memories.length+
+  "\nPiezīmes: "+notes.length+
+  "\nUzdevumi: "+tasks.length,
+  "jarvis"
+ );
+}
+
+function clearMemory(){
+ if(!confirm("Vai tiešām dzēst visu sarunu atmiņu?"))return;
+ memories=[];
+ save(DB.memories,memories);
+ updateStats();
+ addMessage("Sarunu atmiņa iztīrīta.","jarvis");
+}
+
+function clearChat(){
+ document.getElementById("chat").replaceChildren();
+}
+
+// ==================================
+// VOICE SYSTEM
+// ==================================
+
+let recognition=null;
+
+function startVoice(){
+ const SpeechRecognition=
+  window.SpeechRecognition||window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition){
+  addMessage("Šis pārlūks neatbalsta balss ievadi.","jarvis");
+  return;
+ }
+
+ recognition=new SpeechRecognition();
+ recognition.lang=language==="lv"?"lv-LV":"en-US";
+ recognition.continuous=false;
+ recognition.interimResults=false;
+
+ recognition.onresult=e=>{
+  document.getElementById("userInput").value=
+   e.results[0][0].transcript;
+  sendMessage();
+ };
+
+ recognition.onerror=()=>{
+  addMessage("Balss ievades kļūda. Mēģini vēlreiz.","jarvis");
+ };
+
+ recognition.start();
+}
+
+function stopVoice(){
+ if(recognition){
+  recognition.stop();
+  recognition=null;
+ }
+ if("speechSynthesis" in window){
+  speechSynthesis.cancel();
+ }
+}
+
+function speakLast(){
+ if(!lastAnswer)return;
+ if(!("speechSynthesis" in window))return;
+
+ speechSynthesis.cancel();
+
+ const utterance=new SpeechSynthesisUtterance(lastAnswer);
+ utterance.lang=language==="lv"?"lv-LV":"en-US";
+ utterance.rate=1;
+ speechSynthesis.speak(utterance);
+}
+
+// ==================================
+// TIME AND LANGUAGE
+// ==================================
+
+function showTime(){
+ addMessage("Pašreizējais laiks: "+
+ new Date().toLocaleTimeString(),"jarvis");
+}
+
+function showDate(){
+ addMessage("Datums: "+
+ new Date().toLocaleDateString("lv-LV"),"jarvis");
+}
+
+function toggleLanguage(){
+ language=language==="lv"?"en":"lv";
+ localStorage.setItem(DB.language,language);
+ addMessage(language==="lv"?"Valoda nomainīta uz latviešu.":"Language changed to English.","jarvis");
+}
+
+// ==================================
+// EXPORT
+// ==================================
+
+function exportData(){
+ const data={
+  memories,notes,tasks,
+  exported:new Date().toISOString()
+ };
+
+ const blob=new Blob(
+  [JSON.stringify(data,null,2)],
+  {type:"application/json"}
+ );
+
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="JARVIS_BACKUP.json";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+// ==================================
+// STARTUP
+// ==================================
+
+function showHelp(){
+ addMessage(helpText(),"jarvis");
+}
+
+renderNotes();
+renderTasks();
+updateStats();
+
+addMessage(
+ language==="lv"
+ ?"Sveiki! Es esmu JARVIS 5.2 ULTIMATE. Sistēma ir gatava darbam. Kā varu palīdzēt?"
+ :"Hello! I am JARVIS 5.2 ULTIMATE. System ready. How can I help?",
+ "jarvis"
+);
+
+</script>
 </body>
 </html>
